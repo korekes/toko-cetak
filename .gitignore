@@ -1,0 +1,12 @@
+# Environment variables (JANGAN di-commit!)
+.env
+
+# Dependency / cache
+vendor/
+node_modules/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+.env
