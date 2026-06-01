@@ -182,7 +182,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <a href="order.php?id=<?= (int)$product['id'] ?>" 
                                    class="p-2.5 bg-slate-50 dark:bg-slate-700 hover:bg-admin dark:hover:bg-red-600 text-slate-600 dark:text-slate-200 hover:text-white dark:hover:text-white rounded-xl transition-all shadow-sm" 
                                    title="Pesan <?= htmlspecialchars($product['nama']) ?>">
-                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    <i data-lucide="circle-fading-plus" class="w-4 h-4"></i>
                                 </a>
                             </div>
 
