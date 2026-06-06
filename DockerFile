@@ -1,18 +1,28 @@
-FROM php:8.3-apache
+FROM php:8.2-apache
 
-RUN apt-get update && apt-get install -y \
-    zip \
-    unzip \
-    git \
-    libzip-dev
+# Install ekstensi PHP yang dibutuhkan
+RUN docker-php-ext-install pdo pdo_mysql mysqli mbstring
+RUN apt-get update && apt-get install -y libpng-dev libjpeg-dev libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN docker-php-ext-install \
-    mysqli \
-    pdo \
-    pdo_mysql
+# Enable mod_rewrite Apache
+RUN a2enmod rewrite
 
+# Copy semua file project ke web root
 COPY . /var/www/html/
 
-RUN chown -R www-data:www-data /var/www/html
+# Set permission folder uploads
+RUN chown -R www-data:www-data /var/www/html/uploads \
+    && chmod -R 755 /var/www/html/uploads
+
+# Apache config: izinkan .htaccess
+RUN echo '<Directory /var/www/html>\n\
+    Options Indexes FollowSymLinks\n\
+    AllowOverride All\n\
+    Require all granted\n\
+</Directory>' > /etc/apache2/conf-available/project.conf \
+    && a2enconf project
 
 EXPOSE 80
